@@ -1,0 +1,35 @@
+@Project_HostAddress = http://localhost:5296
+
+GET {{Project_HostAddress}}/health
+Accept: application/json
+
+###
+
+POST {{Project_HostAddress}}/submit
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "email": "alice@example.com"
+}
+
+###
+
+POST {{Project_HostAddress}}/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "email": "alice@example.com",
+  "password": "SafeVault!12345"
+}
+
+###
+
+POST {{Project_HostAddress}}/login
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "SafeVault!12345"
+}
